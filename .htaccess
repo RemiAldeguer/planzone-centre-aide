@@ -8,6 +8,11 @@ ErrorDocument 404 /hc/fr/404.html
 <IfModule mod_rewrite.c>
 RewriteEngine On
 
+# Domaine public toujours en HTTPS (l'adresse technique d'OVH reste accessible en http)
+RewriteCond %{HTTP_HOST} ^(www\.)?planzone-knowledge\.com$ [NC]
+RewriteCond %{SERVER_PORT} 80
+RewriteRule ^(.*)$ https://www.planzone-knowledge.com/$1 [R=301,L]
+
 # Accueil et anciennes langues
 RewriteRule ^$ /hc/fr [R=301,L]
 RewriteRule ^hc/?$ /hc/fr [R=301,L]
