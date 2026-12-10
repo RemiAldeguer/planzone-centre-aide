@@ -13,11 +13,17 @@ RewriteCond %{HTTP_HOST} ^(www\.)?planzone-knowledge\.com$ [NC]
 RewriteCond %{SERVER_PORT} 80
 RewriteRule ^(.*)$ https://www.planzone-knowledge.com/$1 [R=301,L]
 
+# Adresse de base des redirections (évite le port :443 ajouté par Apache derrière le proxy OVH)
+RewriteCond %{HTTP_HOST} ^(www\.)?planzone-knowledge\.com$ [NC]
+RewriteRule ^ - [E=BASE:https://www.planzone-knowledge.com]
+RewriteCond %{ENV:BASE} ^$
+RewriteRule ^ - [E=BASE:http://%{HTTP_HOST}]
+
 # Accueil et anciennes langues
-RewriteRule ^$ /hc/fr [R=301,L]
-RewriteRule ^hc/?$ /hc/fr [R=301,L]
-RewriteRule ^hc/de(/.*)?$ /hc/fr [R=301,L]
-RewriteRule ^hc/change_language/(fr|en-us)$ /hc/$1? [R=302,L]
+RewriteRule ^$ %{ENV:BASE}/hc/fr [R=301,L]
+RewriteRule ^hc/?$ %{ENV:BASE}/hc/fr [R=301,L]
+RewriteRule ^hc/de(/.*)?$ %{ENV:BASE}/hc/fr [R=301,L]
+RewriteRule ^hc/change_language/(fr|en-us)$ %{ENV:BASE}/hc/$1? [R=302,L]
 
 # Fonctions Zendesk sans équivalent statique : demandes, communauté, connexion
 RewriteRule ^hc/(fr|en-us)/(requests|community|signin)(/.*)?$ https://www.planzone.fr/infos/contact [R=302,L]
@@ -26,7 +32,7 @@ RewriteRule ^hc/(fr|en-us)/(requests|community|signin)(/.*)?$ https://www.planzo
 RewriteRule ^hc/(fr|en-us)/?$ hc/$1/index.html [L]
 # Sans DirectorySlash, les autres dossiers reçoivent leur barre finale ici
 RewriteCond %{REQUEST_FILENAME} -d
-RewriteRule ^(.*[^/])$ /$1/ [R=301,L]
+RewriteRule ^(.*[^/])$ %{ENV:BASE}/$1/ [R=301,L]
 RewriteRule ^hc/(fr|en-us)/search/?$ hc/$1/search.html [L]
 RewriteCond %{DOCUMENT_ROOT}/hc/$1/$2/$3.html -f
 RewriteRule ^hc/(fr|en-us)/(articles|sections|categories)/([0-9]+)(-[^/]*)?/?$ hc/$1/$2/$3.html [L]
