@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /hc/fr/search
+Disallow: /hc/en-us/search
+
+Sitemap: https://www.planzone-knowledge.com/sitemap.xml
