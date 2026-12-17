@@ -124,3 +124,14 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   });
 });
+
+// Parcours certifiant : mémorise les tutoriels lus pour la page /hc/fr/certification.
+(function () {
+  var el = document.querySelector('[data-article-id]');
+  if (!el) return;
+  try {
+    var key = 'pzCertification', s = JSON.parse(localStorage.getItem(key) || '{}'), id = el.getAttribute('data-article-id');
+    s.read = s.read || [];
+    if (s.read.indexOf(id) < 0) { s.read.push(id); localStorage.setItem(key, JSON.stringify(s)); }
+  } catch (e) {}
+})();

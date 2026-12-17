@@ -38,6 +38,7 @@ RewriteRule ^hc/(fr|en-us)/?$ hc/$1/index.html [L]
 RewriteCond %{REQUEST_FILENAME} -d
 RewriteRule ^(.*[^/])$ %{ENV:BASE}/$1/ [R=301,L]
 RewriteRule ^hc/(fr|en-us)/search/?$ hc/$1/search.html [L]
+RewriteRule ^hc/fr/certification/?$ hc/fr/certification.html [L]
 RewriteCond %{DOCUMENT_ROOT}/hc/$1/$2/$3.html -f
 RewriteRule ^hc/(fr|en-us)/(articles|sections|categories)/([0-9]+)(-[^/]*)?/?$ hc/$1/$2/$3.html [L]
 
