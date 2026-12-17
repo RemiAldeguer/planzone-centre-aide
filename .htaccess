@@ -1,5 +1,5 @@
 # Centre d'aide Planzone : URL identiques à l'ancien centre d'aide Zendesk.
-Options -Indexes
+Options -Indexes -MultiViews
 AddDefaultCharset UTF-8
 DirectoryIndex index.html
 DirectorySlash Off
@@ -37,6 +37,7 @@ RewriteRule ^hc/(fr|en-us)/?$ hc/$1/index.html [L]
 # Sans DirectorySlash, les autres dossiers reçoivent leur barre finale ici
 RewriteCond %{REQUEST_FILENAME} -d
 RewriteRule ^(.*[^/])$ %{ENV:BASE}/$1/ [R=301,L]
+RewriteRule ^hc/(fr|en-us)/(search|certification)/$ %{ENV:BASE}/hc/$1/$2 [R=301,L]
 RewriteRule ^hc/(fr|en-us)/search/?$ hc/$1/search.html [L]
 RewriteRule ^hc/fr/certification/?$ hc/fr/certification.html [L]
 RewriteCond %{DOCUMENT_ROOT}/hc/$1/$2/$3.html -f
