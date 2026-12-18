@@ -9,10 +9,37 @@
 /* Parcours certifiant */
 .pzc-nav-link { color: #fff; font-size: 14px; margin-right: 18px; text-decoration: none; }
 .pzc-nav-link:hover, .pzc-nav-link:focus { color: #fff; text-decoration: underline; }
-.pzc-banner { background: #f7f7f7; border-top: 1px solid #ddd; margin-top: 40px; }
-.pzc-banner-inner { display: flex; align-items: center; justify-content: space-between; gap: 32px; padding-top: 28px; padding-bottom: 28px; }
-.pzc-banner h2 { font-size: 22px; font-weight: 600; color: rgba(35, 47, 52, 1); margin: 0 0 6px; }
-.pzc-banner p { margin: 0; color: #4c6671; max-width: 640px; }
+.pzc-hero-link { margin: 18px 0 0; font-size: 15px; color: #fff; }
+.pzc-hero-link span { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; background: rgba(47, 150, 253, 1); color: #fff; padding: 2px 7px; border-radius: 3px; margin-right: 6px; vertical-align: 1px; }
+.pzc-hero-link a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.pzc-hero-link a:hover, .pzc-hero-link a:focus { color: #fff; text-decoration-thickness: 2px; }
+.pzc-home { background: #f7f7f7; border-top: 1px solid #ddd; margin-top: 40px; padding: 48px 0 56px; }
+.pzc-home-head { max-width: 760px; }
+.pzc-home h2 { font-size: 28px; font-weight: 600; line-height: 1.25; color: rgba(35, 47, 52, 1); margin: 0 0 10px; }
+.pzc-home-lead { margin: 0; font-size: 16px; line-height: 1.6; color: #4c6671; }
+.pzc-home-steps { list-style: none; counter-reset: pzc-step; display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px 32px; margin: 32px 0 40px; padding: 0; }
+.pzc-home-steps li { counter-increment: pzc-step; font-size: 15px; line-height: 1.5; color: #4c6671; border-top: 2px solid rgba(35, 47, 52, 1); padding-top: 12px; }
+.pzc-home-steps li::before { content: counter(pzc-step, decimal-leading-zero); display: block; font-size: 13px; font-weight: 700; color: #0263c4; margin-bottom: 10px; font-variant-numeric: tabular-nums; }
+.pzc-home-steps figure { margin: 0 0 12px; }
+.pzc-home-steps figure a { display: block; border: 1px solid #ddd; border-radius: 4px; overflow: hidden; background: #fff; }
+.pzc-home-steps figure a:hover, .pzc-home-steps figure a:focus-visible { border-color: rgba(47, 150, 253, 1); }
+.pzc-home-steps img { display: block; width: 100%; height: auto; }
+.pzc-home-steps p { margin: 0; }
+.pzc-home-steps strong { color: rgba(35, 47, 52, 1); }
+.pzc-how { margin: 24px 0 0; border-top: 1px solid #e6ebee; border-bottom: 1px solid #e6ebee; }
+.pzc-how summary { cursor: pointer; padding: 12px 0; font-weight: 600; font-size: 15px; color: #0263c4; }
+.pzc-how summary:focus-visible { outline: 2px solid #0263c4; outline-offset: 2px; }
+.pzc-how .pzc-home-steps { margin: 8px 0 24px; }
+.pzc-home-tracks { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+.pzc-home-track { display: flex; flex-direction: column; background: #fff; border: 1px solid #ddd; border-top: 4px solid rgba(47, 150, 253, 1); border-radius: 4px; padding: 24px 28px 28px; }
+.pzc-home-track + .pzc-home-track { border-top-color: rgba(35, 47, 52, 1); }
+.pzc-home-audience { font-size: 13px; color: #4c6671; margin: 0 0 4px; }
+.pzc-home-track h3 { font-size: 22px; font-weight: 600; margin: 0 0 8px; color: rgba(35, 47, 52, 1); }
+.pzc-home-track > p { margin: 0 0 12px; line-height: 1.55; color: #4c6671; }
+.pzc-home-track .pzc-home-facts { font-size: 14px; font-weight: 600; color: rgba(35, 47, 52, 1); }
+.pzc-home-modules { margin: 0 0 24px; padding: 12px 0 0 20px; border-top: 1px solid #e6ebee; line-height: 1.5; font-size: 14px; flex: 1; }
+.pzc-home-modules li { margin-bottom: 4px; }
+.pzc-home-track .pzc-button { align-self: flex-start; white-space: normal; }
 .pzc-kicker { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #0263c4; margin: 0 0 6px; }
 .pzc-kicker a { color: inherit; }
 .pzc-button, .pzc-link-button { display: inline-block; font-size: 14px; line-height: 1.4; padding: 10px 20px; border-radius: 4px; cursor: pointer; text-decoration: none; white-space: nowrap; font-family: inherit; }
@@ -176,7 +203,12 @@ button.pzc-link-button { background: none; border: 0; font: inherit; font-size: 
 .pzc-cert-verify { font-size: 11px; color: #4c6671; word-break: break-all; margin: 0; }
 
 @media (max-width: 767px) {
-  .pzc-banner-inner { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .pzc-home { padding: 36px 0 40px; }
+  .pzc-home h2 { font-size: 23px; }
+  .pzc-home-steps { grid-template-columns: 1fr; gap: 24px; }
+  .pzc-home-tracks { grid-template-columns: 1fr; }
+  .pzc-home-track { padding: 20px; }
+  .pzc-hero-link { font-size: 14px; }
   .pzc { padding-top: 20px; }
   .pzc h1 { font-size: 26px; }
   .pzc-module, .pzc-final { grid-template-columns: 40px 1fr; gap: 0 12px; }

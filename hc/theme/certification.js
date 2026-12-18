@@ -80,6 +80,10 @@
     if (t.recommended && !s.certs[t.recommended]) html += '<p class="pzc-hint">Conseillé : commencer par la <a href="#' + t.recommended + '">certification ' + esc(trackOf(t.recommended).name) + '</a>.</p>';
     html += '<ul class="pzc-facts"><li><strong>' + total + '</strong> modules</li><li><strong>' + t.totals.tutos + '</strong> tutoriels</li><li><strong>' + t.totals.quiz + '</strong> questions de quiz</li><li><strong>' + t.totals.exam + '</strong> questions d’examen</li><li>environ <strong>' + duration(t.totals.minutes) + '</strong></li></ul></section>';
 
+    var fresh = !s.read.length && !Object.keys(s.modules).length && !Object.keys(s.certs).length;
+    if (D.steps) html += '<details class="pzc-how"' + (fresh ? ' open' : '') + '><summary>Comment se déroule une certification</summary><ol class="pzc-home-steps">' + D.steps.map(function (st) {
+      return '<li><figure><a href="' + st.img + '" target="_blank" rel="noopener"><img src="' + st.img + '" width="960" height="600" loading="lazy" alt="' + esc(st.alt) + '"></a></figure><p><strong>' + esc(st.verb) + '</strong> ' + esc(st.text) + '</p></li>';
+    }).join('') + '</ol></details>';
     var step = nextStep(s, t);
     html += '<section class="pzc-progress" aria-label="Votre progression">' +
       '<div class="pzc-progress-text"><strong>' + (cert ? 'Certification obtenue le ' + longDate(cert.d) : plural(done, 'module validé', 'modules validés') + ' sur ' + total) + '</strong><span>Progression enregistrée dans ce navigateur.</span></div>' +
