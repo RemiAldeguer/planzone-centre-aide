@@ -122,7 +122,6 @@
 .pzc-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 24px 0 8px; }
 .pzc-copied { font-size: 13px; color: #1f7a4d; word-break: break-all; }
 .pzc-verified { margin: 4px 0 0; padding: 12px 16px; border-left: 4px solid #1f7a4d; background: #f1f8f4; }
-.pzc-article-note { margin: 0 0 24px; padding: 10px 14px; border-left: 3px solid rgba(47, 150, 253, 1); background: #f7f7f7; font-size: 14px; }
 
 .pzc-tracks { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0; border: 1px solid #ddd; border-radius: 4px; margin: 0 0 28px; overflow: hidden; }
 .pzc-track { display: block; padding: 16px 20px; text-decoration: none; color: rgba(35, 47, 52, 1); border-bottom: 3px solid transparent; background: #fff; }
@@ -184,6 +183,70 @@ button.pzc-link-button { background: none; border: 0; font: inherit; font-size: 
   .pzc-track + .pzc-track { border-left: 0; border-top: 1px solid #ddd; }
   .pzc-keys-hint { display: none; }
 }
+
+/* Page des certifications : en-tête, étapes, programme, examen blanc, questions fréquentes */
+.pzc-hero-facts { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 28px; margin: 18px 0 0; padding: 0; font-size: 15px; font-weight: 600; }
+.pzc-hero-facts li::before, .pzc-ticks li::before { content: '✓'; color: #1f7a4d; font-weight: 700; margin-right: 8px; }
+.pzc.is-returning .pzc-hero-facts, .pzc.is-returning .pzc-hero .pzc-lead { display: none; }
+.pzc-hero + .pzc-how { margin: 0 0 28px; }
+.pzc.is-returning .pzc-hero { margin-bottom: 20px; }
+.pzc-panel[hidden] { display: none; }
+.pzc-panel + .pzc-panel { margin-top: 56px; }
+.pzc-module.is-next .pzc-module-num { color: rgba(47, 150, 253, 1); }
+.pzc-objectives { margin: 0 0 14px; padding: 12px 16px; background: #f7f7f7; border-left: 3px solid #cfd8dc; }
+.pzc-objectives h4 { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #4c6671; margin: 0 0 6px; }
+.pzc-objectives ul { margin: 0; padding-left: 18px; line-height: 1.55; list-style: disc; }
+.pzc-objectives li { margin: 0; }
+ol.pzc-tutos { counter-reset: none; }
+.pzc-more p { margin: 0 0 14px; line-height: 1.55; }
+.pzc-mock { border-bottom: 1px solid #ddd; }
+.pzc-mock .pzc-module-num { color: #9aabb2; }
+.pzc-section { margin-top: 48px; padding-top: 28px; border-top: 2px solid rgba(35, 47, 52, 1); }
+.pzc-section h2 { font-size: 24px; margin: 0 0 14px; }
+.pzc-section > p { line-height: 1.55; max-width: 700px; }
+.pzc-ticks { list-style: none; margin: 0 0 20px; padding: 0; line-height: 1.55; }
+.pzc-ticks li { margin-bottom: 8px; padding-left: 24px; text-indent: -24px; }
+.pzc-faq .pzc-more summary { font-size: 16px; color: rgba(35, 47, 52, 1); padding: 14px 0; }
+.pzc-faq .pzc-more p { color: #4c6671; max-width: 700px; }
+.pzc-faq .pzc-more a { text-decoration: underline; }
+.pzc-tools .pzc-copied { display: block; margin: 0; }
+.pzc-tools .pzc-copied:empty { display: none; }
+.pzc-tools input { display: block; width: 100%; margin-top: 6px; padding: 8px 10px; font-size: 13px; border: 1px solid #b9c6cc; border-radius: 4px; }
+.pzc-breakdown li a:first-child { flex: 1 1 auto; }
+.pzc-breakdown-action { font-size: 13px; text-decoration: underline; white-space: nowrap; }
+.pzc-cert.is-specimen { zoom: .7; max-width: 980px; }
+.pzc-cert.is-specimen .pzc-cert-frame { position: relative; overflow: hidden; }
+.pzc-cert.is-specimen .pzc-cert-frame::after { content: 'EXEMPLE'; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 110px; font-weight: 700; letter-spacing: .12em; color: rgba(35, 47, 52, .07); transform: rotate(-16deg); pointer-events: none; }
+
+/* Tutoriel servant de leçon : barre de parcours en tête, leçon suivante en pied */
+.pzc-lesson { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 10px 20px; margin: 0 0 28px; padding: 14px 18px 16px; border: 1px solid #ddd; border-left: 3px solid rgba(47, 150, 253, 1); background: #fff; }
+.pzc-lesson-course { text-decoration: none; color: rgba(35, 47, 52, 1); min-width: 0; }
+.pzc-lesson-course:hover strong, .pzc-lesson-course:focus strong { text-decoration: underline; }
+.pzc-lesson-course .pzc-kicker { display: block; margin-bottom: 2px; }
+.pzc-lesson-course strong { font-size: 16px; }
+.pzc-lesson-pos { font-size: 13px; color: #4c6671; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pzc-lesson-steps { grid-column: 1 / -1; list-style: none; display: flex; gap: 6px; margin: 0; padding: 0; }
+.pzc-lesson-steps li { flex: 1; margin: 0; }
+.pzc-lesson-steps a { display: block; height: 6px; border-radius: 3px; background: #e6ebee; }
+.pzc-lesson-steps a:hover, .pzc-lesson-steps a:focus { background: #b9c6cc; }
+.pzc-lesson-steps li.is-read a { background: #1f7a4d; }
+.pzc-lesson-steps li.is-current a { background: rgba(47, 150, 253, 1); }
+.pzc-lesson-next { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 36px 0 0; }
+.pzc-lesson-next a { display: block; padding: 14px 18px; border: 1px solid #b9c6cc; border-radius: 4px; text-decoration: none; color: rgba(35, 47, 52, 1); font-weight: 600; line-height: 1.4; }
+.pzc-lesson-next a span { display: block; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #4c6671; margin-bottom: 4px; }
+.pzc-lesson-next a:hover, .pzc-lesson-next a:focus { border-color: #4c6671; background: #f7f7f7; text-decoration: none; }
+.pzc-lesson-forward { text-align: right; background: rgba(47, 150, 253, 1); border-color: rgba(47, 150, 253, 1) !important; color: #fff !important; }
+.pzc-lesson-forward span { color: rgba(255, 255, 255, .85) !important; }
+.pzc-lesson-next a.pzc-lesson-forward:hover, .pzc-lesson-next a.pzc-lesson-forward:focus { background: #0263c4; border-color: #0263c4 !important; }
+.pzc-lesson-forward::after { content: ' →'; }
+.pzc-lesson-prev::before { content: ''; }
+@media (max-width: 767px) {
+  .pzc-lesson { grid-template-columns: 1fr; }
+  .pzc-lesson-next { grid-template-columns: 1fr; }
+  .pzc-lesson-forward { text-align: left; }
+  .pzc-cert.is-specimen { zoom: .5; }
+}
+@media print { .pzc-lesson, .pzc-lesson-next { display: none; } }
 
 /* Certificat */
 .pzc-cert { background: #fff; border: 1px solid #cfd8dc; margin: 8px 0; }

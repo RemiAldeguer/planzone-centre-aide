@@ -133,5 +133,9 @@ document.addEventListener('DOMContentLoaded', function () {
     var key = 'pzCertification', s = JSON.parse(localStorage.getItem(key) || '{}'), id = el.getAttribute('data-article-id');
     s.read = s.read || [];
     if (s.read.indexOf(id) < 0) { s.read.push(id); localStorage.setItem(key, JSON.stringify(s)); }
+    // Barre de parcours d'une leçon : les leçons déjà lues du module sont marquées.
+    document.querySelectorAll('.pzc-lesson-steps [data-lesson]').forEach(function (li) {
+      if (s.read.map(String).indexOf(li.getAttribute('data-lesson')) >= 0) li.classList.add('is-read');
+    });
   } catch (e) {}
 })();
